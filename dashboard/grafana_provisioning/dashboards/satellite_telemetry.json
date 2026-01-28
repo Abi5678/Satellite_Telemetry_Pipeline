@@ -1,0 +1,72 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "sat-telemetry",
+    "title": "Satellite Telemetry Pipeline",
+    "tags": ["satellite", "telemetry"],
+    "timezone": "browser",
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Total Raw Telemetry Records",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+        "targets": [
+          {
+            "rawSql": "SELECT count(*) AS total FROM raw_telemetry;",
+            "format": "table"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Anomaly Events (Last 5 min)",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+        "targets": [
+          {
+            "rawSql": "SELECT count(*) AS anomalies FROM anomaly_events WHERE detected_at > NOW() - INTERVAL '5 minutes';",
+            "format": "table"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Avg Signal Strength Over Time",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+        "targets": [
+          {
+            "rawSql": "SELECT window_start AS time, avg(avg_signal) AS avg_signal FROM aggregated_metrics WHERE window_start > NOW() - INTERVAL '10 minutes' GROUP BY window_start ORDER BY window_start;",
+            "format": "time_series"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Avg Latency Over Time",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+        "targets": [
+          {
+            "rawSql": "SELECT window_start AS time, avg(avg_latency) AS avg_latency FROM aggregated_metrics WHERE window_start > NOW() - INTERVAL '10 minutes' GROUP BY window_start ORDER BY window_start;",
+            "format": "time_series"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Recent Anomalies",
+        "type": "table",
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 12},
+        "targets": [
+          {
+            "rawSql": "SELECT satellite_id, ts, metric_name, metric_value, threshold, severity, detected_at FROM anomaly_events ORDER BY detected_at DESC LIMIT 50;",
+            "format": "table"
+          }
+        ]
+      }
+    ]
+  }
+}

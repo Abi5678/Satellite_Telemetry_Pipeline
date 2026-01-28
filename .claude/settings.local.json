@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker-compose up:*)",
+      "Bash(docker compose:*)",
+      "Bash(export PATH=\"/usr/local/bin:/opt/homebrew/bin:/usr/bin:$PATH\")",
+      "Bash(/Applications/Docker.app/Contents/Resources/bin/docker compose:*)",
+      "Bash(/Applications/Docker.app/Contents/Resources/bin/docker info:*)",
+      "Bash(/Applications/Docker.app/Contents/Resources/bin/docker:*)",
+      "Bash(export PATH=\"/Applications/Docker.app/Contents/Resources/bin:$PATH\")",
+      "Bash(docker manifest inspect:*)",
+      "Bash(export PATH:*)",
+      "Bash(docker pull:*)",
+      "Bash(pip install:*)",
+      "Bash(gh auth:*)",
+      "Bash(git -C /Users/abishek/Downloads/Sattelite_Telemetry_pipeline log --format='%an <%ae>')",
+      "Bash(git config:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh repo create:*)"
+    ]
+  }
+}
